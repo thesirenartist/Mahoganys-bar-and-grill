@@ -1,0 +1,1449 @@
+
+/* =========================================================
+   MAHOGANYS BAR & GRILL
+   MASTER WEBSITE STYLESHEET
+========================================================= */
+
+
+/* =========================================================
+   1. BRAND COLORS & TYPOGRAPHY
+========================================================= */
+
+:root {
+    --mahogany: #482820;
+    --dark-mahogany: #321B16;
+    --emerald: #075B45;
+    --cream: #F5F0E7;
+    --soft-cream: #EAE2D5;
+    --espresso: #292522;
+    --caramel: #B58A63;
+    --light-caramel: #D4B28D;
+    --white: #FFFFFF;
+
+    --logo-font: "Inglesa Caps Variable", Georgia, serif;
+    --heading-font: "Minion Variable Concept", Georgia, serif;
+    --body-font: "Otta Arabic", Arial, sans-serif;
+
+    --content-width: 1200px;
+}
+
+
+/* =========================================================
+   2. GLOBAL RESET & BASE ELEMENTS
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    min-width: 320px;
+    background-color: var(--cream);
+    color: var(--espresso);
+    font-family: var(--body-font);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    color: var(--emerald);
+    text-decoration: none;
+    transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+a:hover {
+    color: var(--caramel);
+}
+
+address {
+    font-style: normal;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+
+/* =========================================================
+   3. TYPOGRAPHY
+========================================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--heading-font);
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 3rem;
+}
+
+h2 {
+    margin-bottom: 18px;
+    color: var(--mahogany);
+    font-size: 2.4rem;
+}
+
+h3 {
+    margin-bottom: 10px;
+    color: var(--mahogany);
+    font-size: 1.7rem;
+}
+
+
+/* =========================================================
+   4. SITE HEADER
+========================================================= */
+
+.site-header {
+    width: 100%;
+    background-color: var(--mahogany);
+    border-bottom: 3px solid var(--caramel);
+    padding: 8px 20px;
+}
+
+.header-branding {
+    width: 100%;
+    max-width: 1600px;
+    min-height: 65px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 180px 150px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 28px;
+}
+
+/* Mahoganys logo */
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 0;
+}
+
+.brand-logo img {
+    width: 165px;
+    max-height: 55px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Wyndham logo */
+
+.hotel-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+}
+
+.hotel-logo img {
+    width: 145px;
+    max-height: 48px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Main navigation */
+
+.main-navigation {
+    min-width: 0;
+    justify-self: end;
+    background: transparent;
+}
+
+.main-navigation > ul {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: clamp(9px, 1.15vw, 18px);
+    margin: 0;
+    padding: 0;
+}
+
+.main-navigation > ul > li {
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.main-navigation > ul > li > a {
+    display: inline-block;
+    padding: 7px 1px;
+    color: var(--cream);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    font-family: var(--heading-font);
+    font-size: clamp(0.82rem, 0.95vw, 1rem);
+    font-weight: normal;
+    white-space: nowrap;
+}
+
+.main-navigation > ul > li > a:hover {
+    color: var(--caramel);
+}
+
+/* Active page indicator */
+
+.main-navigation a[aria-current="page"] {
+    color: var(--caramel);
+    text-decoration: underline;
+    text-decoration-color: var(--caramel);
+    text-underline-offset: 7px;
+}
+
+/* Book an Event button */
+
+.main-navigation .event-button {
+    padding: 8px 11px;
+    color: var(--cream);
+    background-color: var(--emerald);
+    border: 1px solid var(--caramel);
+    border-radius: 5px;
+    font-size: clamp(0.8rem, 0.9vw, 0.95rem);
+}
+
+.main-navigation .event-button:hover {
+    color: var(--espresso);
+    background-color: var(--caramel);
+}
+
+/* Contact dropdown */
+
+.contact-dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
+    min-width: 155px;
+    padding: 8px 12px;
+    background-color: var(--mahogany);
+    border: 1px solid var(--caramel);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.18);
+}
+
+.contact-dropdown:hover .dropdown-menu,
+.contact-dropdown:focus-within .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 7px 8px;
+    color: var(--cream);
+    white-space: nowrap;
+}
+
+.dropdown-menu a:hover {
+    color: var(--caramel);
+}
+
+
+/* =========================================================
+   5. MAIN CONTENT
+========================================================= */
+
+main {
+    width: 90%;
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 45px 0;
+}
+
+main > section {
+    margin-bottom: 50px;
+}
+
+section p {
+    max-width: 950px;
+}
+
+article {
+    margin: 25px 0;
+}
+
+article h3 {
+    color: var(--mahogany);
+}
+
+article p {
+    color: var(--espresso);
+}
+
+
+/* =========================================================
+   6. PHOTOGRAPHY
+========================================================= */
+
+figure {
+    margin: 25px 0;
+}
+
+figure img {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+}
+
+figcaption {
+    margin-top: 8px;
+    color: var(--mahogany);
+    font-family: var(--heading-font);
+    font-size: 0.95rem;
+}
+
+
+/* =========================================================
+   7. LINKS & BUTTONS
+========================================================= */
+
+main a {
+    font-weight: bold;
+}
+
+main > section > a {
+    display: inline-block;
+    padding: 11px 24px;
+    color: var(--cream);
+    background-color: var(--emerald);
+    border: 2px solid var(--caramel);
+    border-radius: 6px;
+}
+
+main > section > a:hover {
+    color: var(--cream);
+    background-color: var(--mahogany);
+}
+
+
+/* =========================================================
+   8. HOMEPAGE
+========================================================= */
+
+.hero-section {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    min-height: 360px;
+}
+
+.hero-tree {
+    flex: 0 1 38%;
+}
+
+.hero-tree img {
+    width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+}
+
+.hero-content {
+    flex: 1 1 62%;
+}
+
+.hero-content h1 {
+    color: var(--espresso);
+}
+
+.hero-content h2 {
+    color: var(--mahogany);
+}
+
+.hero-highlights {
+    margin: 18px 0;
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-buttons a {
+    display: inline-block;
+    padding: 10px 18px;
+    color: var(--cream);
+    background-color: var(--emerald);
+    border: 1px solid var(--caramel);
+    border-radius: 5px;
+}
+
+.hero-buttons a:hover {
+    color: var(--espresso);
+    background-color: var(--caramel);
+}
+
+.feature-section {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.feature-item {
+    text-align: center;
+}
+
+.feature-item img {
+    width: 100%;
+    max-height: 180px;
+    margin-bottom: 12px;
+    object-fit: cover;
+}
+
+.home-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.home-gallery img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+
+/* =========================================================
+   9. ABOUT PAGE
+========================================================= */
+
+.about-section {
+    margin-bottom: 50px;
+}
+
+.about-section figure img {
+    max-height: 500px;
+    object-fit: cover;
+}
+
+.about-hero {
+    position: relative;
+    width: 100%;
+}
+
+.about-background {
+    position: relative;
+    width: 100%;
+}
+
+.about-background img {
+    width: 100%;
+    min-height: 420px;
+    max-height: 650px;
+    object-fit: cover;
+}
+
+.about-content-panel {
+    position: relative;
+    max-width: 900px;
+    margin: -100px auto 0;
+    padding: 35px;
+    background-color: rgba(72, 40, 32, 0.92);
+    color: var(--cream);
+}
+
+.about-content-panel h1,
+.about-content-panel h2,
+.about-content-panel h3,
+.about-content-panel p {
+    color: var(--cream);
+}
+
+
+/* =========================================================
+   10. MENU LANDING PAGE
+========================================================= */
+
+.menu-page {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+}
+
+.menu-landing {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.4fr);
+    align-items: center;
+    gap: 25px;
+    width: 100%;
+    min-height: 600px;
+    padding: 30px 4%;
+    background-color: var(--caramel);
+}
+
+.menu-tree {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.menu-tree img {
+    width: 100%;
+    max-height: 650px;
+    object-fit: contain;
+}
+
+.menu-card-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 45px 25px;
+}
+
+.menu-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: var(--cream);
+    background-color: var(--mahogany);
+    border: 7px solid var(--mahogany);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.menu-card:hover {
+    color: var(--cream);
+    transform: translateY(-3px);
+}
+
+.menu-card img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+}
+
+.menu-card-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 82px;
+    padding: 10px;
+    color: var(--light-caramel);
+    background-color: var(--emerald);
+    font-family: var(--heading-font);
+    font-size: clamp(1.35rem, 2vw, 2rem);
+    line-height: 1.15;
+}
+
+
+/* =========================================================
+   11. MENU CONTENT / MENU NAVIGATION
+========================================================= */
+
+.menu-section {
+    margin-bottom: 55px;
+}
+
+.menu-navigation {
+    margin-bottom: 45px;
+    padding: 25px;
+    background-color: var(--soft-cream);
+    border-top: 2px solid var(--caramel);
+    border-bottom: 2px solid var(--caramel);
+}
+
+.menu-navigation h2 {
+    text-align: center;
+}
+
+.menu-navigation ul {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px 35px;
+}
+
+.menu-navigation a {
+    color: var(--emerald);
+    font-family: var(--heading-font);
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.menu-navigation a:hover {
+    color: var(--mahogany);
+    text-decoration: underline;
+}
+
+.menu-section article ul {
+    padding-left: 25px;
+    list-style: disc;
+}
+
+.menu-section article li {
+    margin-bottom: 8px;
+}
+
+
+/* =========================================================
+   12. CONTACT PAGE
+========================================================= */
+
+.contact-section,
+.contact-information {
+    margin-bottom: 50px;
+}
+
+.contact-section address,
+.contact-card address {
+    margin: 20px 0;
+    line-height: 1.8;
+}
+
+.contact-information {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.contact-information > h2 {
+    grid-column: 1 / -1;
+}
+
+.contact-card {
+    margin: 0;
+    padding: 24px;
+    background-color: var(--soft-cream);
+    border: 1px solid var(--caramel);
+    border-radius: 6px;
+}
+
+#map-container {
+    margin-top: 25px;
+    padding: 45px 20px;
+    background-color: var(--soft-cream);
+    border: 2px solid var(--caramel);
+    text-align: center;
+}
+
+.event-section,
+.careers-section {
+    margin-top: 45px;
+}
+
+
+/* =========================================================
+   13. REVIEWS PAGE
+========================================================= */
+
+.review-card {
+    margin: 20px 0;
+    padding: 24px;
+    background-color: var(--soft-cream);
+    border: 1px solid var(--caramel);
+    border-radius: 6px;
+}
+
+.review-rating {
+    color: var(--emerald);
+    letter-spacing: 2px;
+}
+
+
+/* =========================================================
+   14. FOOTER
+========================================================= */
+
+.site-footer {
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    padding: 10px 25px;
+    color: var(--cream);
+    background-color: var(--mahogany);
+    border-top: 2px solid var(--caramel);
+}
+
+.site-footer p,
+.site-footer address {
+    margin: 0;
+    color: var(--light-caramel);
+    font-size: 0.75rem;
+}
+
+.footer-navigation {
+    margin: 0;
+}
+
+.footer-navigation ul {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-navigation a {
+    color: var(--cream);
+    font-family: var(--heading-font);
+    font-size: 0.8rem;
+}
+
+.footer-navigation a:hover {
+    color: var(--caramel);
+}
+
+
+/* =========================================================
+   15. TABLET RESPONSIVENESS
+========================================================= */
+
+@media screen and (max-width: 1100px) {
+    .header-branding {
+        grid-template-columns: 165px 135px minmax(0, 1fr);
+        column-gap: 16px;
+    }
+
+    .brand-logo img {
+        width: 150px;
+    }
+
+    .hotel-logo img {
+        width: 125px;
+    }
+
+    .main-navigation > ul {
+        gap: 9px;
+    }
+
+    .main-navigation > ul > li > a {
+        font-size: 0.82rem;
+    }
+
+    .main-navigation .event-button {
+        padding: 7px 8px;
+        font-size: 0.8rem;
+    }
+
+    .menu-landing {
+        grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.3fr);
+    }
+
+    .menu-card-container {
+        gap: 25px 18px;
+    }
+}
+
+@media screen and (max-width: 850px) {
+    .header-branding {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 12px;
+        padding: 5px 0 12px;
+    }
+
+    .brand-logo {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .hotel-logo {
+        grid-column: 2;
+        grid-row: 1;
+        justify-content: flex-end;
+    }
+
+    .main-navigation {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: center;
+        width: 100%;
+    }
+
+    .main-navigation > ul {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+    }
+
+    .main-navigation > ul > li > a {
+        font-size: 0.9rem;
+    }
+
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-tree {
+        width: 70%;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .feature-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .menu-landing {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-tree img {
+        max-height: 300px;
+    }
+}
+
+
+/* =========================================================
+   16. MOBILE RESPONSIVENESS
+========================================================= */
+
+@media screen and (max-width: 600px) {
+    body {
+        font-size: 15px;
+    }
+
+    h1 {
+        font-size: 1.9rem;
+    }
+
+    h2 {
+        font-size: 1.7rem;
+    }
+
+    h3 {
+        font-size: 1.35rem;
+    }
+
+    .site-header {
+        padding: 10px 12px;
+    }
+
+    .header-branding {
+        grid-template-columns: 1fr 1fr;
+        column-gap: 10px;
+    }
+
+    .brand-logo img {
+        width: 135px;
+        max-height: 48px;
+    }
+
+    .hotel-logo img {
+        width: 115px;
+        max-height: 42px;
+    }
+
+    .main-navigation > ul {
+        gap: 6px 12px;
+    }
+
+    .main-navigation > ul > li > a {
+        font-size: 0.82rem;
+    }
+
+    .main-navigation .event-button {
+        padding: 6px 8px;
+        font-size: 0.78rem;
+    }
+
+    main {
+        width: 92%;
+        padding: 30px 0;
+    }
+
+    .feature-section,
+    .home-gallery,
+    .contact-information {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-landing {
+        padding: 24px 5%;
+    }
+
+    .menu-card-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .menu-card img {
+        height: 180px;
+    }
+
+    .menu-navigation {
+        padding: 18px;
+    }
+
+    .menu-navigation ul {
+        gap: 15px;
+    }
+
+    .about-content-panel {
+        margin: -35px 12px 0;
+        padding: 22px;
+    }
+
+    .site-footer {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        padding: 14px;
+    }
+
+    .footer-navigation ul {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+    }
+}
+
+/* =========================================
+   REVIEWS PAGE LAYOUT
+========================================= */
+
+.reviews-page {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background-color: var(--mahogany);
+    color: var(--cream);
+}
+
+.reviews-layout {
+    width: 100%;
+    min-height: 670px;
+    display: grid;
+    grid-template-columns: 32% 68%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--mahogany);
+}
+
+/* Sequoia Tree */
+
+.reviews-tree {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 0 0;
+    background-color: var(--caramel);
+}
+
+.reviews-tree img {
+    width: 100%;
+    max-height: 650px;
+    object-fit: contain;
+}
+
+/* Reviews Content */
+
+.reviews-content {
+    padding: 35px 5% 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Heading */
+
+.reviews-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 35px;
+}
+
+.reviews-heading h1 {
+    color: var(--cream);
+    font-size: clamp(2rem, 3vw, 3rem);
+    text-align: center;
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+
+.reviews-heading span {
+    flex: 1;
+    height: 7px;
+    background-color: var(--caramel);
+}
+
+/* Large Stars */
+
+.overall-rating {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 25px;
+    color: var(--emerald);
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    -webkit-text-stroke: 2px var(--caramel);
+}
+
+/* Review Cards */
+
+.review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.reviews-content .review-card {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 20px;
+    margin: 0;
+    padding: 18px;
+    background-color: var(--caramel);
+    border: 5px solid var(--light-caramel);
+    border-radius: 12px;
+    outline: 2px solid var(--mahogany);
+    outline-offset: -10px;
+}
+
+/* Guest Initials */
+
+.review-initials {
+    width: 75px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--emerald);
+    color: var(--cream);
+    font-family: var(--heading-font);
+    font-size: 2rem;
+}
+
+/* Review Text */
+
+.review-text p {
+    margin: 0;
+    color: var(--cream);
+    font-family: var(--heading-font);
+    font-size: 1rem;
+    line-height: 1.45;
+}
+
+/* Review Stars */
+
+.reviews-content .review-rating {
+    color: var(--emerald);
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* Write a Review Button */
+
+.write-review-button {
+    display: flex;
+    justify-content: center;
+    margin-top: 35px;
+}
+
+.write-review-button a {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: var(--emerald);
+    color: var(--cream);
+    border: 5px solid var(--caramel);
+    border-radius: 10px;
+    font-family: var(--heading-font);
+    font-size: 1.8rem;
+}
+
+.write-review-button a:hover {
+    background-color: var(--caramel);
+    color: var(--mahogany);
+}
+
+/* Review Submission */
+
+.review-submission {
+    padding: 60px 8%;
+    background-color: var(--cream);
+    color: var(--espresso);
+}
+
+.review-submission h2 {
+    text-align: center;
+}
+
+.review-submission > p {
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.review-form {
+    max-width: 850px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.review-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.review-form-field label {
+    color: var(--mahogany);
+    font-family: var(--heading-font);
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.review-form-field input,
+.review-form-field select,
+.review-form-field textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--caramel);
+    border-radius: 5px;
+    background-color: var(--soft-cream);
+    color: var(--espresso);
+    font: inherit;
+}
+
+.review-comment-field {
+    grid-column: 1 / -1;
+}
+
+.review-form-field textarea {
+    resize: vertical;
+}
+
+.submit-review-button {
+    grid-column: 1 / -1;
+    justify-self: center;
+    padding: 12px 30px;
+    background-color: var(--emerald);
+    color: var(--cream);
+    border: 2px solid var(--caramel);
+    border-radius: 6px;
+    font-family: var(--heading-font);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.submit-review-button:hover {
+    background-color: var(--mahogany);
+}
+
+/* Reviews Responsive Layout */
+
+@media screen and (max-width: 850px) {
+
+    .reviews-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .reviews-tree {
+        max-height: 350px;
+        padding: 15px;
+    }
+
+    .reviews-tree img {
+        max-height: 320px;
+    }
+
+    .reviews-content {
+        padding: 35px 5%;
+    }
+
+}
+
+@media screen and (max-width: 600px) {
+
+    .reviews-heading {
+        gap: 12px;
+    }
+
+    .reviews-heading h1 {
+        font-size: 1.8rem;
+    }
+
+    .reviews-heading span {
+        height: 4px;
+    }
+
+    .reviews-content .review-card {
+        grid-template-columns: 65px minmax(0, 1fr);
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .review-initials {
+        width: 60px;
+        height: 75px;
+        font-size: 1.5rem;
+    }
+
+    .reviews-content .review-rating {
+        grid-column: 2;
+        font-size: 1.2rem;
+    }
+
+    .review-form {
+        grid-template-columns: 1fr;
+    }
+
+    .review-comment-field,
+    .submit-review-button {
+        grid-column: 1;
+    }
+
+}
+
+/* =========================================
+   REVIEWS PAGE - LARGER SEQUOIA
+========================================= */
+
+.reviews-tree {
+    position: relative;
+    overflow: visible;
+    z-index: 2;
+}
+
+.reviews-tree img {
+    width: 125%;
+    max-width: none;
+    max-height: 760px;
+    height: auto;
+    object-fit: contain;
+    transform: translateX(3%);
+}
+
+/* =========================================
+   HOMEPAGE FEATURE ICONS
+========================================= */
+
+.feature-icon {
+    display: block;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 15px;
+    color: #075B45;
+    stroke: #075B45;
+}
+
+.feature-item {
+    text-align: center;
+}
+
+.feature-item h2 {
+    color: #482820;
+}
+/* Fix breakfast icon clipping */
+.feature-item:nth-child(3) .feature-icon {
+    width: 82px;
+    height: 82px;
+    overflow: visible;
+    margin-top: -3px;
+    margin-bottom: 12px;
+}
+
+/* =========================================
+   HOMEPAGE BACKGROUND SECTIONS
+========================================= */
+
+/* Main homepage background */
+.home-page {
+    background-color: var(--mahogany);
+}
+
+/* Hero section */
+.hero-section {
+    background-color: var(--mahogany);
+    color: var(--cream);
+}
+
+.hero-content h1,
+.hero-content h2,
+.hero-content p {
+    color: var(--cream);
+}
+
+/* Cream feature band */
+.feature-section {
+    width: 100%;
+    background-color: var(--cream);
+    padding: 35px 5%;
+    gap: 24px;
+}
+
+/* Feature headings */
+.feature-item h2 {
+    color: var(--mahogany);
+}
+
+/* Feature descriptions */
+.feature-item p {
+    color: var(--espresso);
+}
+
+/* Photo gallery */
+.home-gallery {
+    background-color: var(--mahogany);
+    padding: 25px 3%;
+}
+
+
+/* =========================================================
+   HOMEPAGE - CLEAN FULL-WIDTH BANDS
+========================================================= */
+
+/* Prevent horizontal page overflow */
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.home-page {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* CREAM FEATURE BAND */
+
+.home-page .feature-section {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+    gap: 25px;
+
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 45px 6% 50px;
+
+    background-color: var(--cream);
+}
+
+.home-page .feature-item {
+    min-width: 0;
+    margin: 0;
+    text-align: center;
+}
+
+.home-page .feature-item img {
+    display: block;
+    width: 60px;
+    height: 60px;
+    max-width: 60px;
+    margin: 0 auto 15px;
+    object-fit: contain;
+}
+
+.home-page .feature-item h2 {
+    color: var(--mahogany);
+}
+
+.home-page .feature-item p {
+    color: var(--espresso);
+}
+
+/* MAHOGANY PHOTO GALLERY BAND */
+
+.home-page .home-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+    gap: 20px;
+
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 40px 6%;
+
+    background-color: var(--mahogany);
+}
+
+/* Hidden accessibility heading */
+
+.home-page .home-gallery .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+/* Equal photo blocks */
+
+.home-page .gallery-item {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+.home-page .gallery-item img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border: 1px solid var(--caramel);
+}
+
+.home-page .gallery-item figcaption {
+    margin-top: 10px;
+    color: var(--cream);
+}
+
+/* TABLET */
+
+@media screen and (max-width: 850px) {
+    .home-page .feature-section,
+    .home-page .home-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+
+@media screen and (max-width: 600px) {
+    .home-page .feature-section,
+    .home-page .home-gallery {
+        grid-template-columns: 1fr;
+    }
+}

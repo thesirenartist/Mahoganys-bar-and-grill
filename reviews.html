@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Guest Reviews | Mahoganys Bar & Grill</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================================
+         SITE HEADER
+    ========================================== -->
+
+    <header class="site-header">
+
+        <div class="header-branding">
+
+            <a href="index.html" class="brand-logo">
+                <img src="images/mahoganys-logo.png"
+                     alt="Mahoganys Bar & Grill">
+            </a>
+
+            <a href="index.html" class="hotel-logo">
+                <img src="images/wyndham-logo.png"
+                     alt="Wyndham Hotels & Resorts">
+            </a>
+
+            <nav class="main-navigation" aria-label="Main navigation">
+                <ul>
+
+                    <li>
+                        <a href="index.html">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="about.html">About</a>
+                    </li>
+
+                    <li>
+                        <a href="menu.html">Menu</a>
+                    </li>
+
+                    <li>
+                        <a href="reviews.html" aria-current="page">Reviews</a>
+                    </li>
+
+                    <li class="contact-dropdown">
+                        <a href="contact.html">Contact</a>
+
+                        <ul class="dropdown-menu">
+                            <li><a href="contact.html#phone">Phone</a></li>
+                            <li><a href="contact.html#social-media">Social Media</a></li>
+                            <li><a href="contact.html#email">Email</a></li>
+                            <li><a href="contact.html#location">Location</a></li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a href="contact.html#events" class="event-button">
+                            Book an Event
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================
+         GUEST REVIEWS PAGE
+    ========================================== -->
+
+    <main class="reviews-page">
+
+        <section class="reviews-layout">
+
+            <!-- Sequoia Tree Illustration -->
+
+            <div class="reviews-tree">
+
+                <img src="images/sequoia-tree.png"
+                     alt="Illustration of a giant Sequoia tree">
+
+            </div>
+
+
+            <!-- Review Content -->
+
+            <div class="reviews-content">
+
+                <div class="reviews-heading">
+
+                    <span></span>
+
+                    <h1>Guest Reviews</h1>
+
+                    <span></span>
+
+                </div>
+
+
+                <!-- Overall Star Display -->
+
+                <div class="overall-rating" aria-label="Five out of five stars">
+
+                    <span>★</span>
+                    <span>★</span>
+                    <span>★</span>
+                    <span>★</span>
+                    <span>★</span>
+
+                </div>
+
+
+                <!-- Guest Review Cards -->
+
+                <div class="review-list">
+
+                    <article class="review-card">
+
+                        <div class="review-initials">
+                            A.B
+                        </div>
+
+                        <div class="review-text">
+
+                            <p>
+                                Guest review placeholder. This space will
+                                display a guest's experience dining at
+                                Mahoganys Bar & Grill.
+                            </p>
+
+                        </div>
+
+                        <div class="review-rating"
+                             aria-label="Five out of five stars">
+                            ★★★★★
+                        </div>
+
+                    </article>
+
+
+                    <article class="review-card">
+
+                        <div class="review-initials">
+                            A.B
+                        </div>
+
+                        <div class="review-text">
+
+                            <p>
+                                Guest review placeholder. This space will
+                                display another guest's experience with
+                                our food, cocktails, and hospitality.
+                            </p>
+
+                        </div>
+
+                        <div class="review-rating"
+                             aria-label="Five out of five stars">
+                            ★★★★★
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- Write a Review Button -->
+
+                <div class="write-review-button">
+
+                    <a href="#write-review">
+                        Write a Review
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             REVIEW SUBMISSION FORM
+        ====================================== -->
+
+        <section class="review-submission" id="write-review">
+
+            <h2>Share Your Experience</h2>
+
+            <p>
+                We value your feedback. Tell us about your visit
+                to Mahoganys Bar & Grill.
+            </p>
+
+
+            <form class="review-form" action="#" method="post">
+
+                <!-- Guest Information -->
+
+                <div class="review-form-field">
+
+                    <label for="guest-name">Your Name</label>
+
+                    <input type="text"
+                           id="guest-name"
+                           name="guest-name"
+                           placeholder="Enter your name"
+                           required>
+
+                </div>
+
+
+                <!-- Food Quality -->
+
+                <div class="review-form-field">
+
+                    <label for="food-rating">Food Quality</label>
+
+                    <select id="food-rating"
+                            name="food-rating"
+                            required>
+
+                        <option value="">Select a rating</option>
+                        <option value="5">★★★★★ - Excellent</option>
+                        <option value="4">★★★★ - Very Good</option>
+                        <option value="3">★★★ - Good</option>
+                        <option value="2">★★ - Fair</option>
+                        <option value="1">★ - Poor</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Drink Quality -->
+
+                <div class="review-form-field">
+
+                    <label for="drink-rating">Drink Quality</label>
+
+                    <select id="drink-rating"
+                            name="drink-rating"
+                            required>
+
+                        <option value="">Select a rating</option>
+                        <option value="5">★★★★★ - Excellent</option>
+                        <option value="4">★★★★ - Very Good</option>
+                        <option value="3">★★★ - Good</option>
+                        <option value="2">★★ - Fair</option>
+                        <option value="1">★ - Poor</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Service Quality -->
+
+                <div class="review-form-field">
+
+                    <label for="service-rating">Service Quality</label>
+
+                    <select id="service-rating"
+                            name="service-rating"
+                            required>
+
+                        <option value="">Select a rating</option>
+                        <option value="5">★★★★★ - Excellent</option>
+                        <option value="4">★★★★ - Very Good</option>
+                        <option value="3">★★★ - Good</option>
+                        <option value="2">★★ - Fair</option>
+                        <option value="1">★ - Poor</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Cleanliness -->
+
+                <div class="review-form-field">
+
+                    <label for="cleanliness-rating">Cleanliness</label>
+
+                    <select id="cleanliness-rating"
+                            name="cleanliness-rating"
+                            required>
+
+                        <option value="">Select a rating</option>
+                        <option value="5">★★★★★ - Excellent</option>
+                        <option value="4">★★★★ - Very Good</option>
+                        <option value="3">★★★ - Good</option>
+                        <option value="2">★★ - Fair</option>
+                        <option value="1">★ - Poor</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Overall Experience -->
+
+                <div class="review-form-field">
+
+                    <label for="overall-rating">Overall Experience</label>
+
+                    <select id="overall-rating"
+                            name="overall-rating"
+                            required>
+
+                        <option value="">Select a rating</option>
+                        <option value="5">★★★★★ - Excellent</option>
+                        <option value="4">★★★★ - Very Good</option>
+                        <option value="3">★★★ - Good</option>
+                        <option value="2">★★ - Fair</option>
+                        <option value="1">★ - Poor</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Written Review -->
+
+                <div class="review-form-field review-comment-field">
+
+                    <label for="guest-review">
+                        Tell Us About Your Visit
+                    </label>
+
+                    <textarea id="guest-review"
+                              name="guest-review"
+                              rows="6"
+                              placeholder="Share the details of your experience..."
+                              required></textarea>
+
+                </div>
+
+
+                <button type="submit" class="submit-review-button">
+                    Submit Review
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================
+         SITE FOOTER
+    ========================================== -->
+
+    <footer class="site-footer">
+
+        <p class="footer-copyright">
+            © 2026 Mahoganys Bar & Grill
+        </p>
+
+        <address class="footer-address">
+            9000 W Airport Ave, Visalia, California, 93277
+        </address>
+
+        <nav class="footer-navigation" aria-label="Footer navigation">
+
+            <ul>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="contact.html#careers">Careers</a></li>
+                <li><a href="contact.html#social-media">Follow Us</a></li>
+            </ul>
+
+        </nav>
+
+    </footer>
+
+</body>
+</html>
