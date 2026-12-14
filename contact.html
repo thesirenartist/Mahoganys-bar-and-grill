@@ -5,150 +5,405 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Contact Mahoganys Bar & Grill at the Wyndham in Visalia, California.">
-
     <title>Contact | Mahoganys Bar & Grill</title>
 
-    <!-- Master Stylesheet -->
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* CONTACT PAGE */
+
+        .contact-page {
+            width: 100%;
+            max-width: none;
+            margin: 0;
+            padding: 0;
+            background: var(--mahogany);
+            color: var(--cream);
+        }
+
+        .contact-page section {
+            margin: 0;
+        }
+
+        /* INTRODUCTION */
+
+        .contact-intro {
+            padding: 65px 20px 45px;
+            text-align: center;
+        }
+
+        .contact-intro h1 {
+            margin-bottom: 16px;
+            color: var(--cream);
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+        }
+
+        .contact-intro p {
+            max-width: 680px;
+            margin: 0 auto;
+            color: var(--soft-cream);
+            line-height: 1.8;
+        }
+
+        /* CONTACT CARDS */
+
+        .contact-page .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            align-items: stretch;
+            gap: 22px;
+            width: min(1150px, calc(100% - 50px));
+            max-width: 1150px;
+            margin: 0 auto !important;
+            padding: 0 0 65px;
+        }
+
+        .contact-page .contact-card {
+            width: 100%;
+            margin: 0;
+            padding: 30px 24px;
+            background: var(--cream);
+            color: var(--espresso);
+            border: 2px solid var(--caramel);
+            border-bottom: 4px solid var(--caramel);
+            border-radius: 3px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .contact-page .contact-card h2 {
+            margin-bottom: 14px;
+            color: var(--mahogany);
+            font-size: 1.5rem;
+        }
+
+        .contact-page .contact-card p {
+            margin: 0;
+            color: var(--espresso);
+            line-height: 1.7;
+        }
+
+        .contact-page .contact-card a {
+            color: var(--emerald);
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .contact-page .contact-card a:hover {
+            color: var(--mahogany);
+        }
+
+        /* LOCATION */
+
+        .contact-page .contact-location {
+            width: 100%;
+            padding: 48px 25px;
+            background: var(--dark-mahogany);
+        }
+
+        .contact-page .location-inner {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            align-items: center;
+            gap: 45px;
+            width: 100%;
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+
+        .contact-page .location-copy h2 {
+            margin-bottom: 16px;
+            color: var(--cream);
+            font-size: 2rem;
+        }
+
+        .contact-page .location-copy p {
+            color: var(--soft-cream);
+            line-height: 1.8;
+        }
+
+        .contact-page .location-copy .address {
+            color: var(--cream);
+            font-weight: 600;
+        }
+
+        .contact-page .location-image {
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+            border: 2px solid var(--caramel);
+        }
+
+        /* COMBINED SEQUOIA AND EVENTS */
+
+        .contact-page .forest-events {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 600px;
+            padding: 75px 25px;
+            isolation: isolate;
+            text-align: center;
+        }
+
+        .contact-page .forest-events > img {
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            object-fit: cover;
+            object-position: center 45%;
+        }
+
+        .contact-page .forest-events::before {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: rgba(35, 25, 18, 0.20);
+            content: "";
+        }
+
+        .contact-page .forest-events-panel {
+            width: min(820px, 94%);
+            padding: 48px 55px;
+            background: rgba(245, 240, 231, 0.89);
+            border: 2px solid var(--caramel);
+            border-radius: 3px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+            backdrop-filter: blur(3px);
+        }
+
+        .contact-page .forest-events-panel h2 {
+            color: var(--mahogany);
+        }
+
+        .contact-page .forest-heading {
+            margin-bottom: 14px;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+        }
+
+        .contact-page .forest-description {
+            max-width: 650px;
+            margin: 0 auto;
+            color: var(--espresso);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .contact-page .forest-divider {
+            width: 75px;
+            height: 2px;
+            margin: 30px auto;
+            background: var(--caramel);
+        }
+
+        .contact-page .event-heading {
+            margin-bottom: 14px;
+            font-size: clamp(1.7rem, 3vw, 2.2rem);
+        }
+
+        .contact-page .event-description {
+            max-width: 650px;
+            margin: 0 auto 25px;
+            color: var(--espresso);
+            line-height: 1.8;
+        }
+
+        /* CONTACT BUTTONS */
+
+        .contact-page .contact-button {
+            display: inline-block;
+            padding: 13px 28px;
+            background: var(--emerald);
+            color: var(--cream);
+            border: 2px solid var(--caramel);
+            border-radius: 3px;
+            text-decoration: none;
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+
+        .contact-page .contact-button:hover {
+            background: var(--mahogany);
+            color: var(--cream);
+        }
+
+        /* CAREERS */
+
+        .contact-page .contact-careers {
+            padding: 45px 25px;
+            background: var(--mahogany);
+            color: var(--cream);
+            text-align: center;
+        }
+
+        .contact-page .contact-careers h2 {
+            margin-bottom: 14px;
+            color: var(--cream);
+            font-size: 2rem;
+        }
+
+        .contact-page .contact-careers p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--soft-cream);
+            line-height: 1.8;
+        }
+
+        /* TABLET */
+
+        @media screen and (max-width: 800px) {
+
+            .contact-page .contact-cards {
+                grid-template-columns: 1fr;
+                width: min(550px, calc(100% - 40px));
+                gap: 18px;
+            }
+
+            .contact-page .location-inner {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .contact-page .location-image {
+                height: 240px;
+            }
+
+            .contact-page .forest-events {
+                min-height: 560px;
+            }
+
+            .contact-page .forest-events-panel {
+                padding: 40px 35px;
+            }
+        }
+
+        /* MOBILE */
+
+        @media screen and (max-width: 600px) {
+
+            .contact-page .contact-intro {
+                padding: 45px 20px 35px;
+            }
+
+            .contact-page .contact-cards {
+                padding-bottom: 45px;
+            }
+
+            .contact-page .contact-location {
+                padding: 40px 20px;
+            }
+
+            .contact-page .forest-events {
+                min-height: 620px;
+                padding: 40px 15px;
+            }
+
+            .contact-page .forest-events-panel {
+                width: 100%;
+                padding: 32px 22px;
+            }
+
+            .contact-page .forest-divider {
+                margin: 23px auto;
+            }
+
+            .contact-page .contact-careers {
+                padding: 35px 20px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- =========================================
-         WEBSITE HEADER
-    ========================================== -->
+    <!-- HEADER -->
 
-    
-<header class="site-header">
+    <header class="site-header">
 
-    <div class="header-branding">
+        <div class="header-branding">
 
-        <!-- Mahoganys Logo -->
-        <a href="index.html" class="brand-logo">
-            <img src="images/mahoganys-logo.png"
-                 alt="Mahoganys Bar and Grill">
-        </a>
+            <a href="index.html" class="brand-logo">
+                <img src="images/mahoganys-logo.png"
+                     alt="Mahoganys Bar & Grill">
+            </a>
 
-        <!-- Wyndham Logo -->
-        <div class="hotel-logo">
-            <img src="images/wyndham-logo.png"
-                 alt="Wyndham Hotels and Resorts">
+            <a href="index.html" class="hotel-logo">
+                <img src="images/wyndham-logo.png"
+                     alt="Wyndham Hotels & Resorts">
+            </a>
+
+            <nav class="main-navigation" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li>
+                        <a href="contact.html" aria-current="page">
+                            Contact
+                        </a>
+                    </li>
+                    <li>
+                        <a href="contact.html#events" class="event-button">
+                            Book an Event
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
         </div>
 
-        <!-- Main Navigation -->
-        <nav class="main-navigation" aria-label="Main Navigation">
+    </header>
 
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="menu.html">Menu</a></li>
-                <li><a href="reviews.html">Reviews</a></li>
-
-                <li class="contact-dropdown">
-                    <a href="contact.html">Contact</a>
-
-                    <ul class="dropdown-menu">
-                        <li><a href="contact.html#phone">Phone</a></li>
-                        <li><a href="contact.html#social-media">Social Media</a></li>
-                        <li><a href="contact.html#email">Email</a></li>
-                        <li><a href="contact.html#location">Address</a></li>
-                    </ul>
-                </li>
-
-                <li>
-                    <a href="contact.html#events" class="event-button">
-                        Book an Event
-                    </a>
-                </li>
-            </ul>
-
-        </nav>
-
-    </div>
-
-</header>
-
-
-
-    <!-- =========================================
-         CONTACT PAGE CONTENT
-    ========================================== -->
+    <!-- MAIN CONTENT -->
 
     <main class="contact-page">
 
-        <section class="contact-introduction">
-
+        <section class="contact-intro">
             <h1>Contact Mahoganys</h1>
 
             <p>
-                We would love to hear from you.
-                Whether you have a question about dining,
-                want to plan an event, or simply want to
-                get in touch, you can find our contact
-                information below.
+                Whether you're planning a gathering, have a question,
+                or simply want to connect with us, we'd be happy to
+                hear from you. We look forward to welcoming you.
             </p>
-
         </section>
-
 
         <!-- CONTACT INFORMATION -->
 
-        <section class="contact-information">
+        <section class="contact-cards">
 
-            <h2>Get in Touch</h2>
-
-
-            <!-- PHONE -->
-
-            <article class="contact-card" id="phone">
-
-                <h3>Phone</h3>
-
+            <div class="contact-card" id="phone">
+                <h2>Call Us</h2>
                 <p>
-                    Give us a call for questions about dining,
-                    reservations, or general inquiries.
+                    For questions and general inquiries, give us a call.
                 </p>
-
                 <p>
                     <a href="tel:5599312117">(559) 931-2117</a>
                 </p>
+            </div>
 
-            </article>
-
-
-            <!-- EMAIL -->
-
-            <article class="contact-card" id="email">
-
-                <h3>Email</h3>
-
+            <div class="contact-card" id="email">
+                <h2>Email</h2>
                 <p>
-                    Have a question or special request?
-                    Reach out to us by email.
+                    Have a question or special request? Reach out by email.
                 </p>
-
                 <p>
                     <a href="mailto:estickler@wyndhamvisalia.com">
                         estickler@wyndhamvisalia.com
                     </a>
                 </p>
+            </div>
 
-            </article>
-
-
-            <!-- SOCIAL MEDIA -->
-
-            <article class="contact-card" id="social-media">
-
-                <h3>Follow Us</h3>
-
+            <div class="contact-card" id="social-media">
+                <h2>Follow Along</h2>
                 <p>
-                    Stay connected and keep up with
-                    Mahoganys Bar & Grill.
+                    Stay connected for updates, happenings, and more.
                 </p>
-
                 <p>
                     <a href="https://www.facebook.com/lounge9000"
                        target="_blank"
@@ -156,105 +411,126 @@
                         Follow Us on Facebook
                     </a>
                 </p>
+            </div>
 
-            </article>
+        </section>
 
+        <!-- LOCATION -->
 
-            <!-- LOCATION -->
+        <section class="contact-location" id="location">
 
-            <article class="contact-card" id="location">
+            <div class="location-inner">
 
-                <h3>Visit Us</h3>
+                <div class="location-copy">
+                    <h2>Find Us</h2>
 
-                <address>
-                    Mahoganys Bar & Grill<br>
-                    Wyndham<br>
-                    9000 W Airport Ave<br>
-                    Visalia, California 93277
-                </address>
+                    <p>
+                        Mahoganys Bar & Grill is located inside the
+                        Wyndham hotel in Visalia, California.
+                    </p>
 
-                <!-- Map can be added here once the layout is styled -->
+                    <p class="address">
+                        9000 W Airport Ave<br>
+                        Visalia, CA 93277
+                    </p>
 
-                <div id="map-container">
-                    <p>Map location coming soon.</p>
+                    <a
+                        class="contact-button"
+                        href="https://www.google.com/maps/search/?api=1&query=9000+W+Airport+Ave+Visalia+CA+93277"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Get Directions
+                    </a>
                 </div>
 
-            </article>
+                <img
+                    class="location-image"
+                    src="images/mahoganys-dining-room-overview.jpg"
+                    alt="Dining room at Mahoganys Bar & Grill">
+
+            </div>
 
         </section>
 
+        <!-- SEQUOIA AND EVENTS -->
 
-        <!-- EVENT INQUIRIES -->
+        <section class="forest-events" id="events">
 
-        <section class="event-section" id="events">
+            <img
+                src="images/forest.jpg"
+                alt="Giant sequoias in a California forest">
 
-            <h2>Plan Your Next Event</h2>
+            <div class="forest-events-panel">
 
-            <p>
-                Looking for a place to host your next gathering?
-                Contact Mahoganys to discuss event inquiries
-                and available options.
-            </p>
+                <h2 class="forest-heading">
+                    Rooted in the Heart of California
+                </h2>
 
-            <a href="https://wyndhamvisalia.altamonthotels.com/wp-content/uploads/2025/11/Event-Space-information.pdf"
-               target="_blank"
-               rel="noopener noreferrer">
-                View Event Space Information
-            </a>
+                <p class="forest-description">
+                    A place to unwind, connect, and enjoy good company.
+                    We look forward to making your visit memorable.
+                </p>
+
+                <div class="forest-divider"></div>
+
+                <h2 class="event-heading">
+                    Planning Something Special?
+                </h2>
+
+                <p class="event-description">
+                    From celebrations to business gatherings,
+                    Mahoganys offers a welcoming setting for bringing
+                    people together. Get in touch with us to discuss
+                    your event.
+                </p>
+
+                <a
+                    class="contact-button"
+                    href="https://wyndhamvisalia.altamonthotels.com/wp-content/uploads/2025/11/Event-Space-information.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    View Event Space Information
+                </a>
+
+            </div>
 
         </section>
-
 
         <!-- CAREERS -->
 
-        <section class="careers-section" id="careers">
+        <section class="contact-careers" id="careers">
 
-            <h2>Careers</h2>
+            <h2>Join Our Team</h2>
 
             <p>
-                Interested in joining our team?
-                Contact us to inquire about employment opportunities.
+                Interested in becoming part of the team? We welcome
+                inquiries from people who take pride in hospitality
+                and creating memorable guest experiences.
             </p>
-
-            <!-- Add confirmed employment contact information here -->
 
         </section>
 
     </main>
 
-
-    <!-- =========================================
-         WEBSITE FOOTER
-    ========================================== -->
+    <!-- FOOTER -->
 
     <footer class="site-footer">
 
-        <p class="footer-copyright">
-            &copy; 2026 Mahoganys Bar & Grill
-        </p>
+        <p>Mahoganys Bar & Grill</p>
 
-        <address class="footer-address">
-            9000 W Airport Ave, Visalia, California 93277
+        <address>
+            9000 W Airport Ave, Visalia, CA 93277
         </address>
 
-        <nav class="footer-navigation" aria-label="Footer Navigation">
-
+        <nav class="footer-navigation" aria-label="Footer navigation">
             <ul>
                 <li><a href="contact.html">Contact</a></li>
-                <li><a href="#careers">Careers</a></li>
-                <li><a href="#social-media">Follow Us</a></li>
+                <li><a href="contact.html#careers">Careers</a></li>
             </ul>
-
         </nav>
 
     </footer>
 
-
-    <!-- =========================================
-         JAVASCRIPT
-    ========================================== -->
-
-    <script src="js/script.js"></script>
-
+<script src="js/script.js"></script>
 </body>
 </html>
