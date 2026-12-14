@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,184 +5,578 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Explore food, cocktails, seasonal cocktails, and happy hour at Mahoganys Bar & Grill in Visalia, California.">
-
     <title>Our Menu | Mahoganys Bar & Grill</title>
 
-    <!-- Master Stylesheet -->
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* FIVE-CARD MENU LAYOUT */
+
+        .menu-categories {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .menu-category-card {
+            grid-column: span 2;
+        }
+
+        .menu-category-card:nth-child(4) {
+            grid-column: 2 / span 2;
+        }
+
+        .menu-category-card:nth-child(5) {
+            grid-column: 4 / span 2;
+        }
+
+        /* WINE LIST PREVIEW */
+
+        .menu-category-card:nth-child(3) .menu-card-image {
+            background-color: #321B16;
+        }
+
+        .menu-category-card:nth-child(3) .menu-card-image img {
+            object-fit: contain;
+            padding: 10px;
+        }
+
+        /* HAPPY HOUR IMAGE */
+
+        .menu-category-card:nth-child(5) .menu-card-image {
+            background-color: var(--dark-mahogany);
+            overflow: hidden;
+        }
+
+        .menu-category-card:nth-child(5) .menu-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            transform: scale(1.2) translateY(-4%);
+        }
+
+        /* MENU IMAGE OVERLAY */
+
+        .menu-overlay {
+            position: fixed;
+            inset: 0;
+            margin: auto;
+            width: min(92vw, 1000px);
+            max-width: none;
+            max-height: 94vh;
+            padding: 18px;
+            border: 2px solid var(--caramel);
+            background: var(--dark-mahogany);
+            color: var(--cream);
+            overflow: hidden;
+        }
+
+        .menu-overlay::backdrop {
+            background: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(5px);
+        }
+
+        .menu-overlay-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding-bottom: 14px;
+        }
+
+        .menu-overlay-header h2 {
+            margin: 0;
+            color: var(--cream);
+        }
+
+        .menu-overlay-close {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--caramel);
+            background: var(--mahogany);
+            color: var(--cream);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        .menu-overlay-close:hover {
+            background: var(--emerald);
+        }
+
+        .menu-overlay-image-area {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-height: calc(94vh - 100px);
+            overflow: auto;
+            background: #eee8dc;
+        }
+
+        .menu-overlay-image-area img {
+            display: block;
+            width: auto;
+            max-width: 100%;
+            max-height: calc(94vh - 110px);
+            height: auto;
+            object-fit: contain;
+        }
+
+        .menu-card-link {
+            cursor: pointer;
+        }
+
+        /* CLOSING MESSAGE ALIGNMENT */
+
+        .menu-closing {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            text-align: center;
+        }
+
+        .menu-closing > .menu-title-divider {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .menu-closing > p,
+        .menu-closing > h2 {
+            width: 100%;
+            max-width: none;
+            text-align: center;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 1000px) {
+            .menu-categories {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .menu-category-card,
+            .menu-category-card:nth-child(4),
+            .menu-category-card:nth-child(5) {
+                grid-column: auto;
+            }
+
+            .menu-category-card:last-child {
+                grid-column: 1 / -1;
+                width: 50%;
+                justify-self: center;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+            .menu-categories {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-category-card,
+            .menu-category-card:nth-child(4),
+            .menu-category-card:nth-child(5),
+            .menu-category-card:last-child {
+                grid-column: 1;
+                width: 100%;
+            }
+
+            .menu-overlay {
+                width: 96vw;
+                padding: 10px;
+            }
+
+            .menu-overlay-image-area img {
+                max-height: calc(94vh - 90px);
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- =========================================
-         WEBSITE HEADER
-    ========================================== -->
+    <!-- HEADER -->
 
-   
-<header class="site-header">
+    <header class="site-header">
 
-    <div class="header-branding">
+        <div class="header-branding">
 
-        <!-- Mahoganys Logo -->
-        <a href="index.html" class="brand-logo">
-            <img src="images/mahoganys-logo.png"
-                 alt="Mahoganys Bar and Grill">
-        </a>
+            <a href="index.html" class="brand-logo">
+                <img src="images/mahoganys-logo.png"
+                     alt="Mahoganys Bar & Grill">
+            </a>
 
-        <!-- Wyndham Logo -->
-        <div class="hotel-logo">
-            <img src="images/wyndham-logo.png"
-                 alt="Wyndham Hotels and Resorts">
+            <a href="index.html" class="hotel-logo">
+                <img src="images/wyndham-logo.png"
+                     alt="Wyndham Hotels & Resorts">
+            </a>
+
+            <nav class="main-navigation" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li>
+                        <a href="menu.html" aria-current="page">Menu</a>
+                    </li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li>
+                        <a href="contact.html#events" class="event-button">
+                            Book an Event
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
         </div>
 
-        <!-- Main Navigation -->
-        <nav class="main-navigation" aria-label="Main Navigation">
-
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="menu.html">Menu</a></li>
-                <li><a href="reviews.html">Reviews</a></li>
-
-                <li class="contact-dropdown">
-                    <a href="contact.html">Contact</a>
-
-                    <ul class="dropdown-menu">
-                        <li><a href="contact.html#phone">Phone</a></li>
-                        <li><a href="contact.html#social-media">Social Media</a></li>
-                        <li><a href="contact.html#email">Email</a></li>
-                        <li><a href="contact.html#location">Address</a></li>
-                    </ul>
-                </li>
-
-                <li>
-                    <a href="contact.html#events" class="event-button">
-                        Book an Event
-                    </a>
-                </li>
-            </ul>
-
-        </nav>
-
-    </div>
-
-</header>
+    </header>
 
 
-
-    <!-- =========================================
-         MAIN MENU CONTENT
-    ========================================== -->
+    <!-- MENU PAGE -->
 
     <main class="menu-page">
 
-        <section class="menu-landing">
+        <!-- INTRODUCTION -->
 
-            <!-- Large Sequoia Illustration -->
+        <section class="menu-intro">
+
             <div class="menu-tree">
-
                 <img src="images/sequoia-tree.png"
-                     alt="Illustration of a California Sequoia tree">
+                     alt="Mahoganys Sequoia tree illustration">
+            </div>
+
+            <div class="menu-intro-content">
+
+                <span class="menu-eyebrow">
+                    Mahoganys Bar & Grill
+                </span>
+
+                <h1>Our Menu</h1>
+
+                <div class="menu-title-divider"></div>
+
+                <p class="menu-intro-text">
+                    From made-from-scratch favorites to handcrafted
+                    cocktails, there's something worth slowing down for.
+                </p>
+
+                <p class="menu-intro-subtext">
+                    Explore our menus and find your next favorite.
+                </p>
 
             </div>
 
-
-            <!-- Menu Category Cards -->
-            <div class="menu-card-container">
-
-                <!-- FOOD -->
-                <a href="food-menu.html"
-                   class="menu-card">
-
-                    <img src="images/food-menu.jpg"
-                         alt="Featured food from Mahoganys">
-
-                    <span class="menu-card-title">
-                        Food
-                    </span>
-
-                </a>
+        </section>
 
 
-                <!-- COCKTAILS -->
-                <a href="cocktails.html"
-                   class="menu-card">
+        <!-- MENU CATEGORY CARDS -->
 
-                    <img src="images/cocktails-menu.jpg"
-                         alt="Handcrafted cocktails from Mahoganys">
+        <section class="menu-categories">
 
-                    <span class="menu-card-title">
-                        Cocktails
-                    </span>
+            <!-- 01 FOOD -->
 
-                </a>
+            <article class="menu-category-card">
+
+                <div class="menu-card-image">
+                    <img src="images/shrimp-stuffed-avocado.jpg"
+                         alt="Food from Mahoganys Bar & Grill">
+                </div>
+
+                <div class="menu-card-content">
+
+                    <span class="menu-card-number">01</span>
+
+                    <h2>Food</h2>
+
+                    <p>
+                        Made from scratch and prepared with care
+                        in our kitchen.
+                    </p>
+
+                    <a href="#food-menu"
+                       class="menu-card-link"
+                       data-menu-title="Food Menu"
+                       data-menu-image="images/food-menu.jpg">
+                        Explore Food Menu →
+                    </a>
+
+                </div>
+
+            </article>
 
 
-                <!-- SEASONAL COCKTAILS -->
-                <a href="seasonal-cocktails.html"
-                   class="menu-card">
+            <!-- 02 COCKTAILS -->
 
-                    <img src="images/seasonal-cocktails.jpg"
-                         alt="Seasonal specialty cocktail">
+            <article class="menu-category-card">
 
-                    <span class="menu-card-title">
-                        Seasonal Cocktails
-                    </span>
+                <div class="menu-card-image">
+                    <img src="images/mahoganys-cocktail-trio.jpg"
+                         alt="Handcrafted cocktails at Mahoganys">
+                </div>
 
-                </a>
+                <div class="menu-card-content">
+
+                    <span class="menu-card-number">02</span>
+
+                    <h2>Cocktails</h2>
+
+                    <p>
+                        Classic favorites and handcrafted drinks
+                        made to be savored.
+                    </p>
+
+                    <a href="#cocktail-menu"
+                       class="menu-card-link"
+                       data-menu-title="Cocktail Menu"
+                       data-menu-image="images/mahoganys-winter-bar.png">
+                        Explore Cocktails →
+                    </a>
+
+                </div>
+
+            </article>
 
 
-                <!-- HAPPY HOUR -->
-                <a href="happy-hour.html"
-                   class="menu-card">
+            <!-- 03 WINE LIST -->
 
-                    <img src="images/happy-hour.jpg"
-                         alt="Food and drinks featured during happy hour">
+            <article class="menu-category-card">
 
-                    <span class="menu-card-title">
-                        Happy Hour
-                    </span>
+                <div class="menu-card-image">
+                    <img src="images/seasonal-orange-cocktail.jpg"
+                         alt="Orange cocktail at Mahoganys Bar & Grill">
+                </div>
 
-                </a>
+                <div class="menu-card-content">
 
-            </div>
+                    <span class="menu-card-number">03</span>
+
+                    <h2>Wine List</h2>
+
+                    <p>
+                        Explore our selection of wines
+                        and find your next favorite.
+                    </p>
+
+                    <a href="#wine-menu"
+                       class="menu-card-link"
+                       data-menu-title="Wine List"
+                       data-menu-image="images/wine-list.png">
+                        Explore Wine List →
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- 04 SEASONAL COCKTAILS -->
+
+            <article class="menu-category-card">
+
+                <div class="menu-card-image">
+                    <img src="images/candied-jalapeno.jpg"
+                         alt="Mahoganys seasonal candied jalapeño cocktail">
+                </div>
+
+                <div class="menu-card-content">
+
+                    <span class="menu-card-number">04</span>
+
+                    <h2>Seasonal Cocktails</h2>
+
+                    <p>
+                        Limited-time creations featuring distinctive
+                        seasonal flavors.
+                    </p>
+
+                    <a href="#seasonal-menu"
+                       class="menu-card-link"
+                       data-menu-title="Seasonal Drinks - Season's Pourings"
+                       data-menu-image="images/christmas-drinks.png">
+                        Explore Seasonal Drinks →
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- 05 HAPPY HOUR -->
+
+            <article class="menu-category-card">
+
+                <div class="menu-card-image">
+                    <img src="images/orange-draft-beer.jpg"
+                         alt="Draft beer from Mahoganys Happy Hour">
+                </div>
+
+                <div class="menu-card-content">
+
+                    <span class="menu-card-number">05</span>
+
+                    <h2>Happy Hour</h2>
+
+                    <p>
+                        Enjoy our happy hour offerings and unwind
+                        with us.
+                    </p>
+
+                    <a href="#happy-hour"
+                       class="menu-card-link"
+                       data-menu-title="Happy Hour"
+                       data-menu-image="images/happy-hour.png">
+                        Explore Happy Hour →
+                    </a>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- CLOSING MESSAGE -->
+
+        <section class="menu-closing">
+
+            <div class="menu-title-divider"></div>
+
+            <p>
+                Great food. Thoughtfully crafted drinks.
+                Genuine hospitality.
+            </p>
+
+            <h2>There's Always Something Worth Savoring.</h2>
 
         </section>
 
     </main>
 
 
-    <!-- =========================================
-         WEBSITE FOOTER
-    ========================================== -->
+    <!-- MENU IMAGE OVERLAY -->
+
+    <dialog class="menu-overlay" id="menuOverlay">
+
+        <div class="menu-overlay-header">
+
+            <h2 id="menuOverlayTitle">Menu</h2>
+
+            <button type="button"
+                    class="menu-overlay-close"
+                    id="menuOverlayClose"
+                    aria-label="Close menu">
+                &times;
+            </button>
+
+        </div>
+
+        <div class="menu-overlay-image-area">
+
+            <img id="menuOverlayImage"
+                 src=""
+                 alt="Selected Mahoganys menu">
+
+        </div>
+
+    </dialog>
+
+
+    <!-- FOOTER -->
 
     <footer class="site-footer">
 
-        <p class="footer-copyright">
-            &copy; 2026 Mahoganys Bar & Grill
-        </p>
+        <p>© 2026 Mahoganys Bar & Grill</p>
 
-        <address class="footer-address">
-            9000 W Airport Ave, Visalia, California 93277
+        <address>
+            9000 W Airport Ave, Visalia, CA 93277
         </address>
 
-        <nav class="footer-navigation" aria-label="Footer Navigation">
-
+        <nav class="footer-navigation" aria-label="Footer navigation">
             <ul>
                 <li><a href="contact.html">Contact</a></li>
                 <li><a href="contact.html#careers">Careers</a></li>
-                <li><a href="contact.html#social-media">Follow Us</a></li>
             </ul>
-
         </nav>
 
     </footer>
 
 
-    <!-- =========================================
-         JAVASCRIPT
-    ========================================== -->
+    <!-- MENU OVERLAY FUNCTIONALITY -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const menuLinks =
+                document.querySelectorAll(".menu-card-link");
+
+            const menuOverlay =
+                document.getElementById("menuOverlay");
+
+            const menuOverlayTitle =
+                document.getElementById("menuOverlayTitle");
+
+            const menuOverlayImage =
+                document.getElementById("menuOverlayImage");
+
+            const closeButton =
+                document.getElementById("menuOverlayClose");
+
+
+            // OPEN THE SELECTED MENU
+
+            menuLinks.forEach(function (link) {
+
+                link.addEventListener("click", function (event) {
+
+                    event.preventDefault();
+
+                    const title = link.dataset.menuTitle;
+                    const image = link.dataset.menuImage;
+
+                    menuOverlayTitle.textContent = title;
+                    menuOverlayImage.src = image;
+                    menuOverlayImage.alt = title;
+
+                    menuOverlay.showModal();
+
+                });
+
+            });
+
+
+            // CLOSE BUTTON
+
+            closeButton.addEventListener("click", function () {
+                menuOverlay.close();
+            });
+
+
+            // CLICK OUTSIDE TO CLOSE
+
+            menuOverlay.addEventListener("click", function (event) {
+
+                if (event.target === menuOverlay) {
+                    menuOverlay.close();
+                }
+
+            });
+
+
+            // CLEAR IMAGE WHEN CLOSED
+
+            menuOverlay.addEventListener("close", function () {
+                menuOverlayImage.src = "";
+            });
+
+        });
+    </script>
+
+
+    <!-- EXISTING WEBSITE JAVASCRIPT -->
 
     <script src="js/script.js"></script>
 
