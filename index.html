@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,119 +5,111 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Discover Mahoganys Bar & Grill in Visalia, California. Enjoy great food, handcrafted cocktails, breakfast, and genuine hospitality.">
+    <meta name="description" content="Visit Mahoganys Bar & Grill at the Wyndham in Visalia, California, for great food, crafted cocktails, and genuine hospitality.">
 
-    <title>Mahoganys Bar & Grill | Visalia, California</title>
+    <title>Mahoganys Bar & Grill | Visalia, CA</title>
 
-    <!-- Master Stylesheet -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
     <!-- =========================================
-         WEBSITE HEADER & NAVIGATION
+         SITE HEADER
     ========================================== -->
 
-    
-<header class="site-header">
+    <header class="site-header">
 
-    <div class="header-branding">
+        <div class="header-branding">
 
-        <!-- Mahoganys Logo -->
-        <a href="index.html" class="brand-logo">
-            <img src="images/mahoganys-logo.png"
-                 alt="Mahoganys Bar and Grill">
-        </a>
+            <a href="index.html" class="brand-logo">
+                <img src="images/mahoganys-logo.png"
+                     alt="Mahoganys Bar & Grill">
+            </a>
 
-        <!-- Wyndham Logo -->
-        <div class="hotel-logo">
-            <img src="images/wyndham-logo.png"
-                 alt="Wyndham Hotels and Resorts">
+            <a href="index.html" class="hotel-logo">
+                <img src="images/wyndham-logo.png"
+                     alt="Wyndham Hotels & Resorts">
+            </a>
+
+            <nav class="main-navigation" aria-label="Main navigation">
+
+                <ul>
+                    <li>
+                        <a href="index.html" aria-current="page">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="about.html">About</a>
+                    </li>
+
+                    <li>
+                        <a href="menu.html">Menu</a>
+                    </li>
+
+                    <li>
+                        <a href="reviews.html">Reviews</a>
+                    </li>
+
+                    <li class="contact-dropdown">
+
+                        <a href="contact.html">Contact</a>
+
+                        <ul class="dropdown-menu">
+                            <li><a href="contact.html#phone">Phone</a></li>
+                            <li><a href="contact.html#social-media">Social Media</a></li>
+                            <li><a href="contact.html#email">Email</a></li>
+                            <li><a href="contact.html#location">Location</a></li>
+                        </ul>
+
+                    </li>
+
+                    <li>
+                        <a href="contact.html#events" class="event-button">
+                            Book an Event
+                        </a>
+                    </li>
+                </ul>
+
+            </nav>
+
         </div>
 
-        <!-- Main Navigation -->
-        <nav class="main-navigation" aria-label="Main Navigation">
-
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="menu.html">Menu</a></li>
-                <li><a href="reviews.html">Reviews</a></li>
-
-                <li class="contact-dropdown">
-                    <a href="contact.html">Contact</a>
-
-                    <ul class="dropdown-menu">
-                        <li><a href="contact.html#phone">Phone</a></li>
-                        <li><a href="contact.html#social-media">Social Media</a></li>
-                        <li><a href="contact.html#email">Email</a></li>
-                        <li><a href="contact.html#location">Address</a></li>
-                    </ul>
-                </li>
-
-                <li>
-                    <a href="contact.html#events" class="event-button">
-                        Book an Event
-                    </a>
-                </li>
-            </ul>
-
-        </nav>
-
-    </div>
-
-</header>
-
+    </header>
 
 
     <!-- =========================================
-         MAIN CONTENT
+         HOMEPAGE CONTENT
     ========================================== -->
 
     <main class="home-page">
 
-        <!-- =====================================
-             HERO SECTION
-        ====================================== -->
+        <!-- HERO SECTION -->
 
-        <section id="hero" class="hero-section">
+        <section class="hero-section" aria-labelledby="hero-title">
 
-            <!-- Large Sequoia Illustration -->
-            <div class="hero-tree">
-
-                <img src="images/sequoia-tree.png"
-                     alt="Illustration of a California Sequoia tree">
-
-            </div>
-
-            <!-- Hero Text -->
             <div class="hero-content">
 
-                <h1>MAHOGANYS</h1>
+                <h1 id="hero-title">MAHOGANYS</h1>
 
                 <h2>Bar and Grill</h2>
 
                 <p class="hero-tagline">
-                    Visalia's Favorite Dining Destination,
-                    <br>
+                    Visalia's Favorite Dining Destination,<br>
                     Hiding in Plain Sight
                 </p>
 
                 <p class="hero-highlights">
-                    Great Food &bull;
-                    Crafted Cocktails &bull;
-                    Genuine Hospitality
+                    Great Food &bull; Crafted Cocktails &bull; Genuine Hospitality
                 </p>
 
-                <!-- Hero Buttons -->
                 <div class="hero-buttons">
 
-                    <a href="menu.html" class="primary-button">
+                    <a href="menu.html">
                         View Our Menu
                     </a>
 
-                    <a href="contact.html#events" class="secondary-button">
+                    <a href="contact.html#events">
                         Book an Event
                     </a>
 
@@ -129,175 +120,182 @@
         </section>
 
 
-      
-<!-- =====================================
-     FEATURE HIGHLIGHTS
-====================================== -->
+        <!-- =========================================
+             FEATURE HIGHLIGHTS
+        ========================================== -->
 
-<section id="features" class="feature-section">
+        <section class="feature-section" aria-label="Mahoganys highlights">
 
-    <!-- Food -->
-    <article class="feature-item">
+            <!-- FOOD -->
 
-        <svg class="feature-icon" viewBox="0 0 100 100"
-             xmlns="http://www.w3.org/2000/svg"
-             aria-hidden="true">
-            <g fill="none" stroke="currentColor"
-               stroke-width="3.5" stroke-linecap="round"
-               stroke-linejoin="round">
-                <path d="M25 15 V38 M17 15 V29 Q17 38 25 38 Q33 38 33 29 V15"/>
-                <path d="M25 38 V85"/>
-                <path d="M68 15 Q85 30 68 48 V85"/>
-                <path d="M68 15 V48"/>
-            </g>
-        </svg>
+            <article class="feature-item">
 
-        <h2>Food</h2>
-        <p>
-            Starts from scratch
-            <br>
-            Right here in our kitchen
-        </p>
+                <svg class="feature-icon"
+                     xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 64 64"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
 
-    </article>
+                    <path d="M16 8v48"/>
+                    <path d="M9 8v15c0 5 14 5 14 0V8"/>
+                    <path d="M9 15h14"/>
+                    <path d="M45 8c-8 8-10 20-8 28h12V8"/>
+                    <path d="M43 36v20"/>
 
+                </svg>
 
-    <!-- Cocktails -->
-    <article class="feature-item">
+                <h2>Food</h2>
 
-        <svg class="feature-icon" viewBox="0 0 100 100"
-             xmlns="http://www.w3.org/2000/svg"
-             aria-hidden="true">
-            <g fill="none" stroke="currentColor"
-               stroke-width="3.5" stroke-linecap="round"
-               stroke-linejoin="round">
-                <path d="M17 18 H83 L55 52 H45 Z"/>
-                <path d="M50 52 V83"/>
-                <path d="M32 85 H68"/>
-                <path d="M72 17 L84 8"/>
-                <circle cx="75" cy="25" r="5"/>
-            </g>
-        </svg>
+                <p>
+                    Starts from scratch,<br>
+                    right here in our kitchen
+                </p>
 
-        <h2>Cocktails</h2>
-        <p>
-            Made to be savored
-            <br>
-            Served to be enjoyed
-        </p>
-
-    </article>
+            </article>
 
 
-    <!-- Breakfast Buffet -->
-    <article class="feature-item">
+            <!-- COCKTAILS -->
 
-        <svg class="feature-icon" viewBox="0 0 100 100"
-             xmlns="http://www.w3.org/2000/svg"
-             aria-hidden="true">
-            <g fill="none" stroke="currentColor"
-               stroke-width="3.5" stroke-linecap="round"
-               stroke-linejoin="round">
-                <path d="M10 61 Q12 84 43 84 Q74 84 76 61 Z"/>
-                <path d="M15 61 Q43 51 71 61"/>
-                <ellipse cx="42" cy="48" rx="15" ry="11"/>
-                <circle cx="42" cy="48" r="5"/>
-                <path d="M81 45 H94 V78 Q94 85 87 85 H81 Z"/>
-                <path d="M94 52 Q105 52 101 65 Q99 72 94 70"/>
-                <path d="M84 34 Q78 27 85 20"/>
-                <path d="M92 34 Q86 27 93 20"/>
-            </g>
-        </svg>
+            <article class="feature-item">
 
-        <h2>Breakfast Buffet</h2>
-        <p>
-            Start your day
-            <br>
-            with something worth waking up for
-        </p>
+                <svg class="feature-icon"
+                     xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 64 64"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
 
-    </article>
+                    <path d="M8 12h48L32 38 8 12Z"/>
+                    <path d="M32 38v18"/>
+                    <path d="M21 56h22"/>
 
+                </svg>
 
-    <!-- Catering -->
-    <article class="feature-item">
+                <h2>Cocktails</h2>
 
-        <svg class="feature-icon" viewBox="0 0 100 100"
-             xmlns="http://www.w3.org/2000/svg"
-             aria-hidden="true">
-            <g fill="none" stroke="currentColor"
-               stroke-width="3.5" stroke-linecap="round"
-               stroke-linejoin="round">
-                <path d="M12 64 Q14 28 50 28 Q86 28 88 64 Z"/>
-                <path d="M8 65 H92"/>
-                <path d="M17 72 H83"/>
-                <path d="M50 28 V18"/>
-                <circle cx="50" cy="15" r="4"/>
-                <path d="M39 48 L61 59 M61 48 L39 59"/>
-            </g>
-        </svg>
+                <p>
+                    Made to be savored,<br>
+                    served to be enjoyed
+                </p>
 
-        <h2>Catering</h2>
-        <p>
-            Make every gathering
-            <br>
-            a little more memorable
-        </p>
-
-    </article>
-
-</section>
+            </article>
 
 
+            <!-- BREAKFAST -->
 
-        <!-- =====================================
+            <article class="feature-item">
+
+                <svg class="feature-icon"
+                     xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 64 64"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M14 30h36c0 13-8 22-18 22S14 43 14 30Z"/>
+                    <path d="M9 30h46"/>
+                    <path d="M22 20c-5-5 5-7 0-13"/>
+                    <path d="M32 20c-5-5 5-7 0-13"/>
+                    <path d="M42 20c-5-5 5-7 0-13"/>
+
+                </svg>
+
+                <h2>Breakfast</h2>
+
+                <p>
+                    Start your day with<br>
+                    something worth waking up for
+                </p>
+
+            </article>
+
+
+            <!-- CATERING -->
+
+            <article class="feature-item">
+
+                <svg class="feature-icon"
+                     xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 64 64"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M10 43h44"/>
+                    <path d="M14 43c0-14 8-23 18-23s18 9 18 23"/>
+                    <path d="M32 20V10"/>
+                    <path d="M27 10h10"/>
+                    <path d="M7 49h50"/>
+
+                </svg>
+
+                <h2>Catering</h2>
+
+                <p>
+                    Make every gathering<br>
+                    a little more memorable
+                </p>
+
+            </article>
+
+        </section>
+
+
+        <!-- =========================================
              PHOTO GALLERY
-        ====================================== -->
+        ========================================== -->
 
-        <section id="gallery" class="home-gallery">
+        <section class="home-gallery" aria-label="A look inside Mahoganys">
 
-            <h2 class="visually-hidden">Explore Mahoganys</h2>
+            <!-- BUFFALO WINGS PHOTO -->
 
-            <!-- Food Photography -->
             <figure class="gallery-item">
 
-                <img src="images/food-gallery.jpg"
-                     alt="Food served at Mahoganys Bar and Grill">
-
-                <figcaption>Our Food</figcaption>
+                <img src="images/mahoganys-buffalo-wings.jpg"
+                     alt="Buffalo wings prepared at Mahoganys">
 
             </figure>
 
 
-            <!-- Cocktail Photography -->
+            <!-- COCKTAIL PHOTO -->
+
             <figure class="gallery-item">
 
-                <img src="images/cocktail-gallery.jpg"
-                     alt="Handcrafted cocktails served at Mahoganys">
-
-                <figcaption>Our Cocktails</figcaption>
+                <img src="images/mahoganys-cocktail-trio.jpg"
+                     alt="Selection of cocktails served at Mahoganys">
 
             </figure>
 
 
-            <!-- Breakfast Photography -->
+            <!-- BREAKFAST PHOTO -->
+
             <figure class="gallery-item">
 
                 <img src="images/breakfast-gallery.jpg"
-                     alt="Breakfast buffet selection at Mahoganys">
-
-                <figcaption>Our Breakfast Buffet</figcaption>
+                     alt="Breakfast buffet at the Wyndham">
 
             </figure>
 
 
-            <!-- Catering Photography -->
+            <!-- BANQUET SETUP PHOTO -->
+
             <figure class="gallery-item">
 
-                <img src="images/catering-gallery.jpg"
-                     alt="Catering and event dining at Mahoganys">
-
-                <figcaption>Our Events</figcaption>
+                <img src="images/wyndham-banquet-event-setup.jpg"
+                     alt="Elegant banquet tables prepared for a Wyndham event">
 
             </figure>
 
@@ -307,25 +305,37 @@
 
 
     <!-- =========================================
-         WEBSITE FOOTER
+         SITE FOOTER
     ========================================== -->
 
     <footer class="site-footer">
 
         <p class="footer-copyright">
-            &copy; 2026 Mahoganys Bar & Grill
+            &copy; 2026 Mahoganys Bar &amp; Grill
         </p>
 
-        <address class="footer-address">
-            9000 W Airport Ave, Visalia, California 93277
-        </address>
-
-        <nav class="footer-navigation" aria-label="Footer Navigation">
+        <nav class="footer-navigation" aria-label="Footer navigation">
 
             <ul>
-                <li><a href="contact.html">Contact</a></li>
-                <li><a href="contact.html#careers">Careers</a></li>
-                <li><a href="contact.html#social-media">Follow Us</a></li>
+
+                <li>
+                    <a href="contact.html">Contact</a>
+                </li>
+
+                <!-- WYNDHAM CAREERS APPLICATION -->
+
+                <li>
+                    <a href="https://hoteljobs.wyndhamhotels.com/jobs"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Careers
+                    </a>
+                </li>
+
+                <li>
+                    <a href="contact.html#social-media">Follow Us</a>
+                </li>
+
             </ul>
 
         </nav>
@@ -333,9 +343,7 @@
     </footer>
 
 
-    <!-- =========================================
-         JAVASCRIPT
-    ========================================== -->
+    <!-- JAVASCRIPT -->
 
     <script src="js/script.js"></script>
 
